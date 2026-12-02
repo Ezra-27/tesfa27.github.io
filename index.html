@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Show your online presence</title>
+    <style>
+       /*css custom properties for toggling themes*/
+       :root[data-theme="light"]{
+            --brand:#00666c;
+            --bg-primary:#fff;
+            --bg-sidebar:#fff;
+            --nav-bg:#fff;
+            --anchor:#fff;
+            --text-primary:#1a1a2a;
+            --text-secondary:rgb(85, 85, 85);
+            --card-shadow:#0f172a;
+            --active-text:#fff;
+            --overlay:rgba(0,0,0,0.4); 
+            --shadow:rgba(0,0,0,0.08);
+         /*   --toggle-icon:;   */
+       }
+     /*  :root[data-theme="dark"]{
+        
+       }
+*/
+
+       * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+       }
+       body{
+        font-family: Georgia, 'Times New Roman', Times, serif;
+        min-height:100vh ;
+        background-color: #eee;
+        transition: background .3s ease;
+       }
+       ul{
+        list-style: none;
+
+       }
+       a{
+        text-decoration: none;
+        color: inherit;
+       }
+      .desktopNav{
+           display: flex;
+           justify-content: space-between;
+           height: 70px;
+           align-items: center;
+           padding: 0 16px;
+           position: sticky;
+           top: 0;
+           z-index: 100;
+           background-color:var(--bg-primary);
+           box-shadow:0 3px 10px var(--shadow);
+           transition: background .3s ease-in-out ,box-shadow .3s ease ;
+        }
+        .name{
+           /* font-family: ;*/
+            font-size: 24px;
+            font-weight: 600;
+            color: #40a600;
+            text-shadow: 1px 0 rgba(0,0,0,0.6) , 
+            -1px 0 rgba(0,0,0,0.6),
+            0 1px  rgba(0,0,0,0.6),
+            0 -1px rgba(0,0,0,0.6)
+             ;
+            letter-spacing: 0.02em; 
+            transition: color .3s ease-in-out;
+        }
+        .navLinks{
+            display: flex;
+           
+            align-items: center;
+            gap: 12px;
+        }
+        .navLink{
+            padding: 10px 12px;
+            color: var(--text-secondary);
+            font-size: 14px;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            border-radius: 10px;
+            transition: all .3s ease;
+        }
+        .navLink:hover{
+            background-color: #e6e6e6;
+        }
+
+        .navLink.current {
+            border-bottom:3px solid var(--brand) ; /*var(--brand)*/
+            border-radius: 0;
+        }
+        
+
+        /*humberger animation*/
+        .bars{
+            display: inline-block;
+            cursor: pointer;
+        }
+        .bar1 , .bar2 , .bar3{
+            width: 25px;
+            height: 3px;
+            margin: 5px 0;
+            background-color: #000;
+            transition: 0.4s;
+        }
+        .closeIcon .bar1{
+            transform: translate(0,8px) rotate(-45deg);
+        }
+        .closeIcon .bar2{
+            opacity: 0;
+        }
+        .closeIcon .bar3{
+            transform: translate(0,-8px) rotate(45deg);
+        }
+        .mobileNav{
+            height: 60px;
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 10px;
+            background: var(--nav-bg);
+            box-shadow: 0 2px 10px var(--shadow);
+            z-index: 100;
+            position: sticky;
+            top: 0;
+            transition: background .3s ease;
+
+        }
+
+        .sidebar{
+            display: flex;
+            flex-direction: row;
+            height: 100vh;
+            width: 100%;
+            justify-content: space-around;
+            align-items: center;
+            position: fixed;
+            bottom: -102vh; /*by default it is hidden*/
+           /* overflow: ;*/
+            background-color: #111;
+            transition: 1s;
+        }
+        .sidebar.show{
+            bottom: 0;
+        }
+        .sidebarHeader {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            justify-content: space-between;
+        }
+        .sidebar .sidebarHeader img.profile{
+            width: 300px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 100%;
+        }
+
+        /*.sidebarLinks{
+            display: ;
+        }*/
+        a.sidebarLink{
+            display: flex;
+            gap: 20px;
+            padding: 8px 8px 8px 12px;
+            color: #818181;
+            font-size: 25px;
+            transition: 0.3s;
+        }
+        .sidebarLink:not(.current):hover{
+            color: #fff;
+        }
+
+        .sidebarLink.current{
+            border-left: 3px solid #00666c;
+            background-color: #00666c;
+            background-color: rgba(0,102,108,0.5);
+        }
+        .divider{
+            margin-top: 15px;
+            border: 1px solid #777;
+        }
+        .settings{
+            padding-top: 20px;
+        }
+       .settings > .themeBtn{
+        display: flex;
+        gap: 12px;
+        font-size: 20px;
+        background:none ;
+        border:none;
+        color: #777;
+       }
+       .themeBtn .themeIcon{
+        font-size: 40px;
+
+       }
+
+       .social-icon{
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        margin-right: 5px;
+        color: #777;
+        transition: color 0.3s ease;
+       }
+       .social-icon:hover{
+        color: #fff;
+       }
+       .LinkedIn:hover{
+         color: #0a66c2;
+       }
+       .github:hover{
+        color: #181717;
+       }
+       .telegram:hover{
+        color: #26a5e4;
+       }
+       .email:hover{
+        color: #ea4335;
+       }
+
+
+
+
+       /*Tooltip for Social icons*/
+       .social-icon{
+        position: relative;
+        
+       }
+       .social-icon .tooltiptext{
+        opacity: 0;
+        position: absolute;
+        background-color: #ccc;
+        padding: 5px 0;
+        text-align: center;
+        color: #123;
+        border:1px solid #000;
+        outline: 1px solid #fff;
+
+        font-size: 12px;
+        z-index: 1;
+        transition: 0.5s opacity;
+        top:107%;
+       }
+       .social-icon:hover .tooltiptext{
+        opacity: 1;
+       }
+
+
+
+        /*Responsive design : */
+        @media   (max-width:768px){
+            .desktopNav{
+                display: none  !important;
+            }
+            .mobileNav{
+                display: flex;
+            }
+        }
+        @media screen and (min-width:769px){
+            .mobileNav , .sidebar , .overlay{
+                display: none !important;
+            }
+        }
+        @media screen and (max-width:797px){
+            .navLink {
+                display: flex;
+                flex-direction: column !important;
+             /*   gap: ;*/
+            }
+        } 
+        /*extra smaller phones change flex direction of sidebar header and sidebar links*/
+
+    </style>
+    <link rel="stylesheet" href="css/all.css">
+     
+</head>
+<body>
+    <nav class="desktopNav">
+        <div class="name">
+            Tesfa Grima
+        </div>
+        <ul class="navLinks">
+            <li><a href="#home" class="navLink current">
+                <i class="fa-solid fa-home" ></i>Home
+            </a></li>
+            <li><a href="#aboutme" class="navLink">
+                <i class="fa-solid fa-user-alt"></i>About Me
+            </a></li> <!--Here in this section add ur profile card like hero section-->
+            <li><a href="#skills" class="navLink">
+                <i class="fa-solid fa-laptop"></i>Skills >
+            </a> 
+            </li>
+            <li>
+                <a href="#projects" class="navLink">
+                    <i class="fa-solid fa-file"></i>Projects >
+                </a>
+            </li>
+            <li><a href="#contact" class="navLink">
+                <i class="fa-solid fa-user-circle"></i> Contact
+            </a> </li>
+        </ul>
+        <button class="themeBtn">
+            <i class="fa-solid fa-toggle-off"></i>changeTheme
+        </button>
+    </nav>
+
+    
+    <header class="mobileNav">
+        <div class="name">
+            Tesfa Grima
+        </div>
+        <div class="bars">
+            <div class="bar1"></div>
+            <div class="bar2"></div>
+            <div class="bar3"></div>
+        </div>
+        
+    </header>
+<!--this may not need-->
+    <div class="overlay">
+
+    </div>
+    <div class="sidebar">
+        <!--it should have a back arrow and back text and then history.backward-->
+        <div class="sidebarHeader">
+            <img src="images/thisIsMe.png" class="profile avator" alt="my photo" loading="lazy">
+            <span class="name">Tesfa Grima</span>
+        </div>
+        <ul class="sidebarLinks">
+            <a href="#home" class="sidebarLink current">
+                <span class="fa-solid fa-home"></span>Home
+            </a>
+             <a href="#aboutMe" class="sidebarLink">
+                <span class="fa-solid fa-user-alt"></span>About
+            </a>
+             <a href="#skills" class="sidebarLink">
+                <span class="fa-solid fa-laptop-code"></span>Skills
+            </a>
+             <a href="#projects" class="sidebarLink">
+                <span class="fa-solid fa-folder-open"></span>Projects
+            </a>
+             <a href="#contactme" class="sidebarLink">
+                <span class="fa-solid fa-user-circle"></span>Contact me
+            </a>
+            <div class="divider" ></div>
+            <div class="settings">
+            <button class="themeBtn">
+                <span class="fa-solid fa-toggle-off" class="themeIcon" style="font-size: 30px;"></span>changeTheme
+            </button>
+            <!--othe social media icons to contact u -->
+            <div class="meetup">
+                <p style="color: #ddd; margin: 10px 0;">Keep in touch with ? </p>
+                <a href="https://linkedin.com/in/username" class="social-icon LinkedIn" class="social-icon" target="_blank">
+                    <i class="fa-brands fa-linkedin"></i> 
+                  <span class="tooltiptext">LinkedIn</span>  
+                </a>
+                
+                <a href="https://github.com/Ezra-27" class="social-icon github">
+                    <i class="fa-brands fa-github"></i>
+                    <span class="tooltiptext">GitHub</span>
+                </a> 
+                <a href="https://t.me/@voy_403" class="social-icon telegram" target="_blank">
+                    <i class="fa-brands fa-telegram"></i>
+                    <span class="tooltiptext">Telegram</span>
+                </a> 
+                <a href="mailto:tesfagrima2721@gmail.com" class="social-icon email"> <!--Check Again MAilto-->
+                    <i class="fa-solid fa-envelope-open-text"></i>
+                    <span class="tooltiptext">Email me</span>
+                </a> 
+                
+            </div>
+        </div>
+        </ul>
+        
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", ()=>{
+
+            const humberger=document.querySelector(".bars"); 
+            const sidebar = document.querySelector(".sidebar");
+            humberger.addEventListener("click",()=>{
+                humberger.classList.toggle("closeIcon");
+                sidebar.classList.toggle("show");
+
+            })
+        })
+    </script>
+</body>
+</html>
