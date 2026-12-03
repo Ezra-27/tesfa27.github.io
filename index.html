@@ -4,6 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Show your online presence</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
     <style>
        /*css custom properties for toggling themes*/
        :root[data-theme="light"]{
@@ -34,7 +39,9 @@
         font-family: Georgia, 'Times New Roman', Times, serif;
         min-height:100vh ;
         background-color: #eee;
+        background:radial-gradient(circle at top left, #02386e 0%,#00172d 45%,#000b18);
         transition: background .3s ease;
+        overflow: h;
        }
        ul{
         list-style: none;
@@ -53,19 +60,19 @@
            position: sticky;
            top: 0;
            z-index: 100;
-           background-color:var(--bg-primary);
+           background-color:inherit;
            box-shadow:0 3px 10px var(--shadow);
            transition: background .3s ease-in-out ,box-shadow .3s ease ;
         }
         .name{
-           /* font-family: ;*/
+            font-family: "poppins";
             font-size: 24px;
-            font-weight: 600;
-            color: #40a600;
-            text-shadow: 1px 0 rgba(0,0,0,0.6) , 
-            -1px 0 rgba(0,0,0,0.6),
-            0 1px  rgba(0,0,0,0.6),
-            0 -1px rgba(0,0,0,0.6)
+            font-weight: 700;
+            color: #662f8d;
+            text-shadow: 1px 0 rgba(0,0,0,0.3) , 
+            -1px 0 rgba(255,255,255,0.3),
+            0 1px  rgba(0,0,0,0.2),
+            0 -1px rgba(0,0,0,0.4)
              ;
             letter-spacing: 0.02em; 
             transition: color .3s ease-in-out;
@@ -95,6 +102,7 @@
             border-radius: 0;
         }
         
+        
 
         /*humberger animation*/
         .bars{
@@ -105,7 +113,7 @@
             width: 25px;
             height: 3px;
             margin: 5px 0;
-            background-color: #000;
+            background-color: #fff;
             transition: 0.4s;
         }
         .closeIcon .bar1{
@@ -123,7 +131,7 @@
             justify-content: space-between;
             align-items: center;
             padding: 0 10px;
-            background: var(--nav-bg);
+            background: inherit;
             box-shadow: 0 2px 10px var(--shadow);
             z-index: 100;
             position: sticky;
@@ -185,21 +193,42 @@
             margin-top: 15px;
             border: 1px solid #777;
         }
-        .settings{
+        .setting{
             padding-top: 20px;
+            display: flex;
+            gap:5px;
         }
-       .settings > .themeBtn{
+       .setting > .themeBtn{
         display: flex;
-        gap: 12px;
-        font-size: 20px;
+        place-items: center;
+        font-size: clamp(0.8rem,1vw,1.4rem);
         background:none ;
         border:none;
-        color: #777;
+        color: var(--active-text);
        }
-       .themeBtn .themeIcon{
-        font-size: 40px;
-
+       .btn{
+        padding: 10px;
+        background-color: #662f8d;
+        color: #fff;
+        font-weight: 600;
+        font-family: Arial, Helvetica, sans-serif;
+        border: 1px solid #FFf;
+        border-radius: 5px;
+        cursor: pointer;
        }
+       .hero .btn{
+        margin-top: 10px;
+       }
+       .btn.cvdownloader{
+        margin-left: 30px;
+        background-color: inherit;
+        transition: background-color 0.3s;
+       }
+       .btn.cvdownloader:hover{
+        background-color: #662f8d;
+       }
+       
+       
 
        .social-icon{
         display: inline-flex;
@@ -252,6 +281,55 @@
        .social-icon:hover .tooltiptext{
         opacity: 1;
        }
+
+       /*Hero Section*/
+       .hero-container{
+           max-width:100% ;/*instead of fixed width to not force the pagee wider than the screen and then center it; */
+           height: 100vh;
+           display: flex;
+           /*flex-direction: ; try to add images to the left of the page and stack horizontally */
+           justify-content: center;
+           align-items: center;  
+           color: #fff;
+           margin: 0 auto;
+           text-align:center;
+           
+       }
+       .hero{
+        padding-left: 40px;
+        line-height: 1.7em;
+        
+       }
+       .title{
+        margin: 10px 0;
+        font-size: clamp(2.2rem,8vw,4.5rem); /*Responsive */
+        font-family: "poppins";
+        color:#662f8d;
+        line-height: 1.15;
+        
+       }
+       .twinkler{
+        border: 1px solid rgb(31,173,16);
+        padding: 4px 10px 3px 25px;
+        width: fit-content;
+        border-radius: 20px;
+        position: relative;
+
+       }
+       .twinkler::before{
+         position: absolute;
+         content: " ";
+         background-color: rgb(31,173,16);
+         width: 4px;
+         height: 4px;
+         border-radius: 50%;
+         outline:1px solid #fff;
+         outline-offset: 2px; 
+         top: 50%;
+         left: 9px;
+       }
+       
+
 
 
 
@@ -307,9 +385,12 @@
                 <i class="fa-solid fa-user-circle"></i> Contact
             </a> </li>
         </ul>
-        <button class="themeBtn">
-            <i class="fa-solid fa-toggle-off"></i>changeTheme
-        </button>
+        <div class="setting">        
+            <button type="button" class="themeBtn">  
+            <i class="fa-solid fa-sun" id="themeIcon"></i></button>
+            <button type="button" class="btn talk">Let's talk</button>
+        </div>
+        
     </nav>
 
     
@@ -380,7 +461,23 @@
         </div>
         </ul>
         
+        
     </div>
+    <div class="hero-container">
+        <section class="hero">
+        <div class="twinkler"> Available for work</div>
+        <h1 class="title"> Hi , I'm Tesfa Grima .</h1>
+        <p>I'm passionate about software development , web technologies 
+            ,and building solutions to real world problems.</p> 
+        <button type="button" class="btn project">View My Projects <i class="fa fa-project-diagram"></i></button>   
+        <a href="bitcv.docx"  class="btn cvdownloader">Download CV<i class="fa fa-download"></i></a>   
+
+    </section>
+    </div>
+
+
+
+    <a href="Fundamentals1.docx" download style="color: #000;">download cv</a> 
 
     <script>
         document.addEventListener("DOMContentLoaded", ()=>{
