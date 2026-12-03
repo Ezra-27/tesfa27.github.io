@@ -41,7 +41,7 @@
         background-color: #eee;
         background:radial-gradient(circle at top left, #02386e 0%,#00172d 45%,#000b18);
         transition: background .3s ease;
-        overflow: h;
+        
        }
        ul{
         list-style: none;
@@ -285,13 +285,14 @@
        /*Hero Section*/
        .hero-container{
            max-width:100% ;/*instead of fixed width to not force the pagee wider than the screen and then center it; */
-           height: 100vh;
+           height: 60vh;
+           margin: 0 auto;
+
            display: flex;
            /*flex-direction: ; try to add images to the left of the page and stack horizontally */
            justify-content: center;
            align-items: center;  
            color: #fff;
-           margin: 0 auto;
            text-align:center;
            
        }
@@ -325,8 +326,52 @@
          border-radius: 50%;
          outline:1px solid #fff;
          outline-offset: 2px; 
-         top: 50%;
-         left: 9px;
+         top: 46%;
+         left: 10px;
+       }
+
+       /* desktop Social media links icons*/
+       section.meetwithme{
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        align-items: center;
+        justify-content: center;
+       }
+       .socialICon {
+        display: inline-block; /*must to give dimensions(w,h)  */
+         width: 32px;
+         height: 32px; 
+         overflow: hidden;  
+       }
+       .socialLinks{
+        display: flex;
+        gap: 20px;
+       }
+
+
+       .socialICon img{
+        width: 100%;
+        height: 100%;
+        filter: grayscale(100%);
+        transition: filter 0.3s ease;
+       }
+       .socialICon img:hover{
+            filter:none; 
+       }
+       .socialICon.github{
+        filter: blur(1px);
+        transition: filter 0.3s ;
+       }
+       .socialICon.github:hover{
+        filter: none;
+       }
+       
+       
+       .connectmsg {
+        color: #fff;
+        font-size: clamp(1rem,5vw,1.5rem);
+        font-family: "poppins";
        }
        
 
@@ -471,13 +516,30 @@
             ,and building solutions to real world problems.</p> 
         <button type="button" class="btn project">View My Projects <i class="fa fa-project-diagram"></i></button>   
         <a href="bitcv.docx"  class="btn cvdownloader">Download CV<i class="fa fa-download"></i></a>   
-
     </section>
     </div>
 
+    <section class="meetwithme">
+        <p class="connectmsg " id="movablemsg">Keep in touch ?</p>
+        <div class="socialLinks">
+            <a href="github.com/Ezra-27" class="socialICon github">
+                <img src="images/github.png" target="_blank" class="githubImage" />
+            </a>
+            <a href="https://www.linkedIn.com/tesfa27" class="socialICon linkedIn" >
+                <img src="images/linkedin.png" target="_blank" class="socialICon linkedInImage" style="width:28px;"/>
+            </a>
+            <a href="https://t.me/@voy_403" class="socialICon telegram" target="_blank">
+                <img src="images/telegram.png" class="telegramImage"/>
+            </a>
+            <a href="mailto:tesfagrima2721@gmail.com" class="socialICon gmail" target="_blank">
+                <img src="images/gmail.jpg" class="gmailImage"/>
+            </a>
+        </div>
+    </section>
 
 
-    <a href="Fundamentals1.docx" download style="color: #000;">download cv</a> 
+
+    
 
     <script>
         document.addEventListener("DOMContentLoaded", ()=>{
@@ -488,7 +550,23 @@
                 humberger.classList.toggle("closeIcon");
                 sidebar.classList.toggle("show");
 
-            })
+            });
+
+            //Moving text
+            let ele = document.querySelector("#movablemsg");
+            let content = ele.innerText;
+            ele.innerHTML = content.split("").map(letter => `<span>${letter}</span>`
+            ).join("");
+            let spans = document.querySelectorAll("span");
+            let i = 0;
+            let timerID = setInterval(()=>{
+                spans[i].style.color="#662f8d";
+                i++;
+                if(i===spans.length)
+                    clearInterval(timerID);
+            },400);
+            
+
         })
     </script>
 </body>
