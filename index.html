@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="night">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,7 +11,7 @@
 
     <style>
        /*css custom properties for toggling themes*/
-       :root[data-theme="light"]{
+       :root[data-theme="day"]{
             --brand:#00666c;
             --bg-primary:#fff;
             --bg-sidebar:#fff;
@@ -25,10 +25,11 @@
             --shadow:rgba(0,0,0,0.08);
          /*   --toggle-icon:;   */
        }
-     /*  :root[data-theme="dark"]{
+       :root[data-theme="night"]{
+
         
        }
-*/
+
 
        * {
             margin: 0;
@@ -38,7 +39,6 @@
        body{
         font-family: Georgia, 'Times New Roman', Times, serif;
         min-height:100vh ;
-        background-color: #eee;
         background:radial-gradient(circle at top left, #02386e 0%,#00172d 45%,#000b18);
         transition: background .3s ease;
         
@@ -215,7 +215,17 @@
         border: 1px solid #FFf;
         border-radius: 5px;
         cursor: pointer;
+        transition: 0.3s ease-in-out;
        }
+       /*Overlay circulaar*/
+       .circularoverlay{
+        position:fixed;
+        inset: 0;
+        clip-path: circle(0 at 100% 0);
+        pointer-events: none;
+        z-index: 999;
+       }
+
        .hero .btn{
         margin-top: 10px;
        }
@@ -226,6 +236,9 @@
        }
        .btn.cvdownloader:hover{
         background-color: #662f8d;
+       }
+       .btn.project:hover{
+        background-color: #9b55c3;
        }
        
        
@@ -561,13 +574,44 @@
             let i = 0;
             let timerID = setInterval(()=>{
                 spans[i].style.color="#662f8d";
+                spans[i].style.fontSize="clamp(1.3rem,6vw,2rem)";
+                //spans[i].style.fontFamily="";
                 i++;
                 if(i===spans.length)
                     clearInterval(timerID);
-            },400);
+            },300);
+            //circular Overlay with clippath and animation
+            
+            const root=document.documentElement;
+            const themeBtns =document.querySelectorAll(".themeBtn");
+            themeBtns.forEach((themeBtn)=>themeBtn.addEventListener("click",function(){
+            const nextTheme = root.dataset.theme==="night" ? "day" :"night";
+            const overlay =document.createElement('div');
+            overlay.className="circularoverlay";
+            overlay.style.background=nextTheme==="night" ?  "radial-gradient(circle at 0 0 ,#02386e 0,#00172d 45%,#000b18)": "#d9d9d9";
+            document.body.appendChild(overlay);
+
+            const radius = Math.hypot(window.innerWidth,window.innerHeight);
+            const animation = overlay.animate([
+                {
+                    clipPath:"circle(0 at 100% 0%)"
+                },
+                {
+                    clipPath:`circle(${radius}px at 100% 0) `
+                }
+            ],{
+                duration:500,
+                easing:"linear",
+                fill:"forwards"
+            });
+            animation.onfinish = ()=>{
+                root.dataset.theme=nextTheme;
+                overlay.remove();
+            }
+            }));
             
 
-        })
+        });
     </script>
 </body>
 </html>
