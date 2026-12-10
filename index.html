@@ -12,22 +12,39 @@
     <style>
        /*css custom properties for toggling themes*/
        :root[data-theme="day"]{
-            --brand:#00666c;
-            --bg-primary:#fff;
+            --brand:#6d28d9;
+            --accent:#059669; /*badge*/
+
+            --bg-primary:#f8fafc;
             --bg-sidebar:#fff;
             --nav-bg:#fff;
             --anchor:#fff;
-            --text-primary:#1a1a2a;
+            --text-primary:#0f172a;
             --text-secondary:rgb(85, 85, 85);
+            --text-muted:#475569; /*secondary links or subtitles*/
+
+            --btn-primary:#7C3AED;
+            --border:rgba(15,23,42,0.12);
+
+            --card:rgba(255,255,255,0.82);
             --card-shadow:#0f172a;
-            --active-text:#fff;
+            --active-text:##0f1729;
             --overlay:rgba(0,0,0,0.4); 
-            --shadow:rgba(0,0,0,0.08);
+            --nav-shade:#e0e0e0;
          /*   --toggle-icon:;   */
        }
        :root[data-theme="night"]{
-
-        
+            --brand:#A855F7;
+            --accent:#34D399; /*badge*/
+            --anchor:#fff;
+            --active-text:#fff;
+            --text-primary:#F8FAFC;
+            --text-secondary:rgb(85, 85, 85);
+            --text-muted:#94a3b8; /*secondary links or subtitles*/
+            --btn-primary:#7C3AED;
+            --border:#95a2b7;
+            --bg-primary:radial-gradient(circle at top left, #02386e 0%,#00172d 45%,#000b18);
+            --nav-shade:#00182e;
        }
 
 
@@ -39,7 +56,7 @@
        body{
         font-family: Georgia, 'Times New Roman', Times, serif;
         min-height:100vh ;
-        background:radial-gradient(circle at top left, #02386e 0%,#00172d 45%,#000b18);
+        background:var(--bg-primary);
         transition: background .3s ease;
         
        }
@@ -61,14 +78,14 @@
            top: 0;
            z-index: 100;
            background-color:inherit;
-           box-shadow:0 3px 10px var(--shadow);
+           box-shadow:0 2px 8px var(--nav-shade);
            transition: background .3s ease-in-out ,box-shadow .3s ease ;
         }
         .name{
             font-family: "poppins";
             font-size: 24px;
             font-weight: 700;
-            color: #662f8d;
+            color: var(--brand);
             text-shadow: 1px 0 rgba(0,0,0,0.3) , 
             -1px 0 rgba(255,255,255,0.3),
             0 1px  rgba(0,0,0,0.2),
@@ -85,7 +102,7 @@
         }
         .navLink{
             padding: 10px 12px;
-            color: var(--text-secondary);
+            color: var(--anchor);
             font-size: 14px;
             display: flex;
             gap: 8px;
@@ -94,7 +111,7 @@
             transition: all .3s ease;
         }
         .navLink:hover{
-            background-color: #e6e6e6;
+            background-color: var(--text-secondary);
         }
 
         .navLink.current {
@@ -113,7 +130,7 @@
             width: 25px;
             height: 3px;
             margin: 5px 0;
-            background-color: #fff;
+            background-color: var(--text-primary);
             transition: 0.4s;
         }
         .closeIcon .bar1{
@@ -136,6 +153,7 @@
             z-index: 100;
             position: sticky;
             top: 0;
+            box-shadow: 0 2px 8px var(--nav-shade);
             transition: background .3s ease;
 
         }
@@ -143,14 +161,16 @@
         .sidebar{
             display: flex;
             flex-direction: row;
-            height: 100vh;
+            height: calc(100vh - 60px);
             width: 100%;
             justify-content: space-around;
             align-items: center;
             position: fixed;
             bottom: -102vh; /*by default it is hidden*/
            /* overflow: ;*/
-            background-color: #111;
+            z-index: 1;
+            background-color: var(--bg-primary);
+            backdrop-filter: blur(10px) saturate(120%);
             transition: 1s;
         }
         .sidebar.show{
@@ -194,21 +214,30 @@
             border: 1px solid #777;
         }
         .setting{
-            padding-top: 20px;
             display: flex;
-            gap:5px;
+            gap:10px;
         }
        .setting > .themeBtn{
         display: flex;
         place-items: center;
-        font-size: clamp(0.8rem,1vw,1.4rem);
-        background:none ;
+        font-size: clamp(0.8rem,1vw,1.3rem);
+        background: none;
         border:none;
         color: var(--active-text);
+        box-sizing: border-box;
+        padding: 10px;
+        border-radius: 50%;
+        cursor: pointer;
+        transition: background 0.2s;
+
+       }
+       .themeBtn:hover{
+        background:var(--text-secondary);
+
        }
        .btn{
         padding: 10px;
-        background-color: #662f8d;
+        background-color: var(--btn-primary);
         color: #fff;
         font-weight: 600;
         font-family: Arial, Helvetica, sans-serif;
@@ -216,6 +245,9 @@
         border-radius: 5px;
         cursor: pointer;
         transition: 0.3s ease-in-out;
+       }
+       .btn.talk:hover{
+        background-color: #6D28D9;
        }
        /*Overlay circulaar*/
        .circularoverlay{
@@ -228,17 +260,27 @@
 
        .hero .btn{
         margin-top: 10px;
+        transition: all 0.4s;
+
        }
        .btn.cvdownloader{
+        display: inline-block ;/*for transform property to work*/
+        box-sizing: border-box;
         margin-left: 30px;
-        background-color: inherit;
-        transition: background-color 0.3s;
+        color: var(--text-primary);
+        background: inherit;
+        border: 1px solid var(--border);
+        transform:scale(0.8);
        }
        .btn.cvdownloader:hover{
-        background-color: #662f8d;
+        background-color: #6D28D9;
+        color: #fff;
+        transform: translate(-2px,-2px) scale(1);
        }
        .btn.project:hover{
-        background-color: #9b55c3;
+        background-color: #6D28D9;
+        transform: translate(2px,-3px) scale(1.1);
+
        }
        
        
@@ -318,29 +360,33 @@
         margin: 10px 0;
         font-size: clamp(2.2rem,8vw,4.5rem); /*Responsive */
         font-family: "poppins";
-        color:#662f8d;
+        color:var(--brand);
         line-height: 1.15;
         
        }
-       .twinkler{
+       .status{
         border: 1px solid rgb(31,173,16);
         padding: 4px 10px 3px 25px;
         width: fit-content;
         border-radius: 20px;
         position: relative;
+        color: var(--text-primary);
 
        }
-       .twinkler::before{
+       .status::before{
          position: absolute;
          content: " ";
          background-color: rgb(31,173,16);
          width: 4px;
          height: 4px;
          border-radius: 50%;
-         outline:1px solid #fff;
+         outline:1px solid var(--text-primary);
          outline-offset: 2px; 
          top: 46%;
          left: 10px;
+       }
+       .heroDescription{
+        color: var(--text-primary);
        }
 
        /* desktop Social media links icons*/
@@ -366,8 +412,10 @@
        .socialICon img{
         width: 100%;
         height: 100%;
+        border-radius: 12px;
         filter: grayscale(100%);
         transition: filter 0.3s ease;
+
        }
        .socialICon img:hover{
             filter:none; 
@@ -463,10 +511,7 @@
         </div>
         
     </header>
-<!--this may not need-->
-    <div class="overlay">
 
-    </div>
     <div class="sidebar">
         <!--it should have a back arrow and back text and then history.backward-->
         <div class="sidebarHeader">
@@ -492,7 +537,7 @@
             <div class="divider" ></div>
             <div class="settings">
             <button class="themeBtn">
-                <span class="fa-solid fa-toggle-off" class="themeIcon" style="font-size: 30px;"></span>changeTheme
+                <span class="fa-solid fa-sun" class="themeIcon" style="font-size: 30px;"></span>changeTheme
             </button>
             <!--othe social media icons to contact u -->
             <div class="meetup">
@@ -523,9 +568,9 @@
     </div>
     <div class="hero-container">
         <section class="hero">
-        <div class="twinkler"> Available for work</div>
+        <div class="status"> Available for work</div>
         <h1 class="title"> Hi , I'm Tesfa Grima .</h1>
-        <p>I'm passionate about software development , web technologies 
+        <p class="heroDescription">I'm passionate about software development , web technologies 
             ,and building solutions to real world problems.</p> 
         <button type="button" class="btn project">View My Projects <i class="fa fa-project-diagram"></i></button>   
         <a href="bitcv.docx"  class="btn cvdownloader">Download CV<i class="fa fa-download"></i></a>   
@@ -535,13 +580,13 @@
     <section class="meetwithme">
         <p class="connectmsg " id="movablemsg">Keep in touch ?</p>
         <div class="socialLinks">
-            <a href="github.com/Ezra-27" class="socialICon github">
+            <a href="https://github.com/Ezra-27" class="socialICon github">
                 <img src="images/github.png" target="_blank" class="githubImage" />
             </a>
             <a href="https://www.linkedIn.com/tesfa27" class="socialICon linkedIn" >
                 <img src="images/linkedin.png" target="_blank" class="socialICon linkedInImage" style="width:28px;"/>
             </a>
-            <a href="https://t.me/@voy_403" class="socialICon telegram" target="_blank">
+            <a href="https://t.me/voy_403" class="socialICon telegram" target="_blank">
                 <img src="images/telegram.png" class="telegramImage"/>
             </a>
             <a href="mailto:tesfagrima2721@gmail.com" class="socialICon gmail" target="_blank">
@@ -573,7 +618,7 @@
             let spans = document.querySelectorAll("span");
             let i = 0;
             let timerID = setInterval(()=>{
-                spans[i].style.color="#662f8d";
+                spans[i].style.color="var(--brand)";
                 spans[i].style.fontSize="clamp(1.3rem,6vw,2rem)";
                 //spans[i].style.fontFamily="";
                 i++;
@@ -606,6 +651,9 @@
             });
             animation.onfinish = ()=>{
                 root.dataset.theme=nextTheme;
+                const iconClass = nextTheme ==="night" ? "fa-sun" : "fa-moon";
+                themeBtns.forEach((btn)=>btn.className =`fa-solid ${iconClass}`); 
+
                 overlay.remove();
             }
             }));
