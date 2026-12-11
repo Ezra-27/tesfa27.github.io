@@ -28,8 +28,7 @@
 
             --card:rgba(255,255,255,0.82);
             --card-shadow:#0f172a;
-            --active-text:##0f1729;
-            --overlay:rgba(0,0,0,0.4); 
+            --active-text:#0f1729;
             --nav-shade:#e0e0e0;
          /*   --toggle-icon:;   */
        }
@@ -37,6 +36,7 @@
             --brand:#A855F7;
             --accent:#34D399; /*badge*/
             --anchor:#fff;
+            --anchor-hover:rgba(139, 92, 246, 0.12);
             --active-text:#fff;
             --text-primary:#F8FAFC;
             --text-secondary:rgb(85, 85, 85);
@@ -111,7 +111,7 @@
             transition: all .3s ease;
         }
         .navLink:hover{
-            background-color: var(--text-secondary);
+            background-color:var(--anchor-hover) ;
         }
 
         .navLink.current {
@@ -232,7 +232,7 @@
 
        }
        .themeBtn:hover{
-        background:var(--text-secondary);
+        background:var(--anchor-hover);
 
        }
        .btn{
@@ -362,6 +362,7 @@
         font-family: "poppins";
         color:var(--brand);
         line-height: 1.15;
+        user-select:none;
         
        }
        .status{
@@ -601,7 +602,7 @@
 
     <script>
         document.addEventListener("DOMContentLoaded", ()=>{
-
+            //toggle sidebar
             const humberger=document.querySelector(".bars"); 
             const sidebar = document.querySelector(".sidebar");
             humberger.addEventListener("click",()=>{
@@ -609,6 +610,19 @@
                 sidebar.classList.toggle("show");
 
             });
+            //active link marker
+            const navLinks = document.querySelectorAll(".navLink");
+            navLinks.forEach(navLink=>{
+                navLink.addEventListener("click",()=>{
+                    const activeLink = document.querySelector(".navLink.current"); //finds currnetly active link
+                    if(activeLink)
+                        activeLink.classList.remove("current");
+                    navLink.classList.toggle("current");
+
+                });
+            })  ;          
+            
+             
 
             //Moving text
             let ele = document.querySelector("#movablemsg");
