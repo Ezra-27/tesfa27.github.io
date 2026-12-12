@@ -8,17 +8,17 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
-
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
     <style>
        /*css custom properties for toggling themes*/
        :root[data-theme="day"]{
             --brand:#6d28d9;
             --accent:#059669; /*badge*/
 
-            --bg-primary:#f8fafc;
+            --bg-primary:#d9d9d9;
             --bg-sidebar:#fff;
             --nav-bg:#fff;
-            --anchor:#fff;
+            --anchor:#475569;
             --text-primary:#0f172a;
             --text-secondary:rgb(85, 85, 85);
             --text-muted:#475569; /*secondary links or subtitles*/
@@ -96,9 +96,8 @@
         }
         .navLinks{
             display: flex;
-           
             align-items: center;
-            gap: 12px;
+            gap: 30px;
         }
         .navLink{
             padding: 10px 12px;
@@ -235,6 +234,15 @@
         background:var(--anchor-hover);
 
        }
+       /*Overlay circulaar*/
+       .circularoverlay{
+        position:fixed;
+        inset: 0;
+        clip-path: circle(0 at 100% 0);
+        pointer-events: none;
+        z-index: 999;
+       }
+
        .btn{
         padding: 10px;
         background-color: var(--btn-primary);
@@ -249,14 +257,7 @@
        .btn.talk:hover{
         background-color: #6D28D9;
        }
-       /*Overlay circulaar*/
-       .circularoverlay{
-        position:fixed;
-        inset: 0;
-        clip-path: circle(0 at 100% 0);
-        pointer-events: none;
-        z-index: 999;
-       }
+       
 
        .hero .btn{
         margin-top: 10px;
@@ -276,6 +277,9 @@
         background-color: #6D28D9;
         color: #fff;
         transform: translate(-2px,-2px) scale(1);
+       }
+       .btn.project{
+        border: 1px solid var(--border);
        }
        .btn.project:hover{
         background-color: #6D28D9;
@@ -450,6 +454,9 @@
             }
         }
         @media screen and (min-width:769px){
+            .navLinks{
+               gap:50px !important; /*check out working*/
+            }
             .mobileNav , .sidebar , .overlay{
                 display: none !important;
             }
@@ -610,7 +617,7 @@
                 sidebar.classList.toggle("show");
 
             });
-            //active link marker
+            //active link marker ons desktop navs 
             const navLinks = document.querySelectorAll(".navLink");
             navLinks.forEach(navLink=>{
                 navLink.addEventListener("click",()=>{
@@ -620,7 +627,20 @@
                     navLink.classList.toggle("current");
 
                 });
-            })  ;          
+            })  ;     
+            //active link marker ons mobile sidebars navs 
+
+            const sidebarLinks = document.querySelectorAll(".sidebarLink");
+            sidebarLinks.forEach((sidebarLink)=>{
+                sidebarLink.addEventListener("click",()=>{
+                    const activeSidebarLink = document.querySelector(".sidebarLink.current");
+                    if(activeSidebarLink)
+                        activeSidebarLink.classList.remove("current");
+                    sidebarLink.classList.toggle("current");
+                })
+                
+                    
+            })     
             
              
 
@@ -666,7 +686,7 @@
             animation.onfinish = ()=>{
                 root.dataset.theme=nextTheme;
                 const iconClass = nextTheme ==="night" ? "fa-sun" : "fa-moon";
-                themeBtns.forEach((btn)=>btn.className =`fa-solid ${iconClass}`); 
+                themeBtns.forEach((btn)=>btn.classList.className +=` fa-solid ${iconClass}`); 
 
                 overlay.remove();
             }
