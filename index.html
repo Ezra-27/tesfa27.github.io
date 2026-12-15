@@ -117,6 +117,44 @@
             border-bottom:3px solid var(--brand) ; 
             border-radius: 0;
         }
+        .skill-container{
+            position: relative;
+            display: inline-block;
+
+        }
+        .skill-container:after{
+            content: "\25be";
+            position: absolute;
+            top: 30%;
+            right: -5%;
+            color: var(--active-text);
+            font-size: 20px;
+        }
+        .skill-content{
+            display:none ;
+            position: absolute;
+            width: 100%;
+            overflow: auto;
+            background-color: inherit;
+            box-shadow: 0 6px 10px rgba(0,0,0,0.4);
+            border-radius: 12px;
+            z-index: 10;
+        }
+        .skill-content a{
+            display: block;
+            color: var(--text-muted);
+            padding: 10px 10px;
+        }
+        .skill-content a:hover{
+            background-color: var(--anchor-hover);            
+        }
+        .skill-container:hover .skill-content{
+            display: block;
+        }
+        .skill-container:hover:after{
+            content: "\25b4";
+        }
+
         
         .project-container{
             position: relative;
@@ -124,16 +162,15 @@
         }
         .project-container:after{
             position: absolute;
-            content: "\02795";
+            content: "\25BE";
             color: var(--active-text);
-            font-size: 16px;
+            font-size: 20px;
             float: right;
-            top: 20%;
-            right: -15% ;
-            margin-left: 10px;
+            top: 30%;
+            right: -5% ;
         }
         .project-container:hover:after{
-            content: "\02796";
+            content: "\25b4";
         }
 
         .project-content{
@@ -551,9 +588,16 @@
             <li><a href="#aboutme" class="navLink">
                 <i class="fa-solid fa-user-alt"></i>About Me
             </a></li> <!--Here in this section add ur profile card like hero section-->
-            <li><a href="#skills" class="navLink">
-                <i class="fa-solid fa-laptop"></i>Skills >
-            </a> 
+            <li class="skill-container">
+                <a href="#skills" class="navLink">
+                    <i class="fa-solid fa-laptop"></i>Skills
+                </a>
+                <div class="skill-content">
+                    <a href="skills.html#ai">Skill 1</a> 
+                    <a href="skills.html#ai">Skill 1</a> 
+                    <a href="skills.html#ai">Skill 1</a> 
+
+                </div> 
             </li>
             <li class="project-container">
                 <a href="#projects" class="navLink">
