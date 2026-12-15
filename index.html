@@ -58,7 +58,7 @@
         min-height:100vh ;
         background:var(--bg-primary);
         transition: background .3s ease;
-        overflow-y: hidden;
+        /*overflow-y: hidden;*/
        }
        ul{
         list-style: none;
@@ -118,8 +118,46 @@
             border-radius: 0;
         }
         
-        
+        .project-container{
+            position: relative;
+            display: inline-block;
+        }
+        .project-container:after{
+            position: absolute;
+            content: "\02795";
+            color: var(--active-text);
+            font-size: 16px;
+            float: right;
+            top: 20%;
+            right: -15% ;
+            margin-left: 10px;
+        }
+        .project-container:hover:after{
+            content: "\02796";
+        }
 
+        .project-content{
+            display: none;
+            position: absolute;
+            width: 100%;
+            overflow: auto;
+            background-color: inherit;
+            z-index: 10;
+            border-radius: 12px;
+            box-shadow: 0 6px 8px rgba(0,0,0,0.2);
+        }
+        .project-content a{
+            color: var(--text-muted);
+            display: block;
+            padding: 10px 12px;
+
+        }
+        .project-content a:hover{
+            background-color: var(--anchor-hover);
+        }
+        .project-container:hover .project-content{
+            display: block;
+        }
         /*humberger animation*/
         .bars{
             display: inline-block;
@@ -517,10 +555,16 @@
                 <i class="fa-solid fa-laptop"></i>Skills >
             </a> 
             </li>
-            <li>
+            <li class="project-container">
                 <a href="#projects" class="navLink">
-                    <i class="fa-solid fa-file"></i>Projects >
+                    <i class="fa-solid fa-file"></i>Projects
                 </a>
+                <div class="project-content">
+                    <a href="projects.html#recent">Recent</a>
+                    <a href="projects.html#recent">Recent</a>
+                    <a href="projects.html#recent">Recent</a>
+
+                </div>
             </li>
             <li><a href="#contact" class="navLink">
                 <i class="fa-solid fa-user-circle"></i> Contact
